@@ -1,3 +1,7 @@
+## 4.2.0
+
+- Added `KmsException` for `KmsRoleAssumptionMisconfigured`.
+
 ## 4.1.3
 
 - Minimum supported Node version is now 20.19 (or 22.12 on the 22 line).

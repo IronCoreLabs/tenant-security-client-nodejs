@@ -25,4 +25,11 @@ describe("UNIT KmsException", () => {
         expect(error.httpResponseCode).toEqual(429);
         expect(error.message).toEqual("totally real error message.");
     });
+
+    test("Understands error 212", () => {
+        const error = new KmsException(212, "totally real error message.", 502);
+        expect(error.errorCode).toEqual(TenantSecurityErrorCode.KMS_ROLE_ASSUMPTION_MISCONFIGURED);
+        expect(error.httpResponseCode).toEqual(502);
+        expect(error.message).toEqual("totally real error message.");
+    });
 });
