@@ -23,6 +23,8 @@ export enum TenantSecurityErrorCode {
     KMS_UNREACHABLE = 208,
     KMS_THROTTLED = 209,
     KMS_ACCOUNT_ISSUE = 210,
+    UNPROCESSABLE_REQUEST = 211,
+    KMS_ROLE_ASSUMPTION_MISCONFIGURED = 212,
 
     // map to SecurityEventException
     SECURITY_EVENT_REJECTED = 301,

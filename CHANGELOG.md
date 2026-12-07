@@ -1,3 +1,8 @@
+## 4.1.4
+
+- Added `TenantSecurityErrorCode.KMS_ROLE_ASSUMPTION_MISCONFIGURED` (212), which TSP 6.1.0 returns when a tenant's IAM role configuration fails a check before the TSP assumes the role.
+- Added `TenantSecurityErrorCode.UNPROCESSABLE_REQUEST` (211), which the TSP has been able to return for a while.
+
 ## 4.1.3
 
 - Minimum supported Node version is now 20.19 (or 22.12 on the 22 line).
