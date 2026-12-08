@@ -30,6 +30,23 @@ describe("UNIT TenantSecurityExceptionUtils", () => {
         expect(exception.httpResponseCode).toBeUndefined();
     });
 
+    test("correctly handles UNPROCESSABLE_REQUEST.", () => {
+        const exception = TenantSecurityExceptionUtils.from(211, "not assigned", 422);
+        expect(exception).toBeInstanceOf(KmsException);
+        expect(exception.message).toBe("not assigned");
+        expect(exception.errorCode).toBe(TenantSecurityErrorCode.UNPROCESSABLE_REQUEST);
+        expect(exception.httpResponseCode).toBe(422);
+    });
+
+    test("correctly handles KMS_ROLE_ASSUMPTION_MISCONFIGURED, keeping the TSP's message.", () => {
+        const message = "The trust policy of 'arn:aws:iam::123456789012:role/tenant' doesn't require the external ID.";
+        const exception = TenantSecurityExceptionUtils.from(212, message, 502);
+        expect(exception).toBeInstanceOf(KmsException);
+        expect(exception.message).toBe(message);
+        expect(exception.errorCode).toBe(TenantSecurityErrorCode.KMS_ROLE_ASSUMPTION_MISCONFIGURED);
+        expect(exception.httpResponseCode).toBe(502);
+    });
+
     test("correctly handles SecurityEventExceptions.", () => {
         const exception = TenantSecurityExceptionUtils.from(301, "");
         expect(exception).toBeInstanceOf(SecurityEventException);
