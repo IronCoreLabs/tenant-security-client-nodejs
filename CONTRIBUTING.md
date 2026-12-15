@@ -31,12 +31,11 @@ We've created a number of accounts within a Config Broker dev environment that h
 
 ## Publishing
 
-To release a new version of the package to NPM, first update the `version` field in `package.json`.
-We use _semver_ semantics, so carefully consider whether the change breaks any interfaces to consumers of the package.
+Releases are published to NPM from CI using [Trusted Publishing](https://docs.npmjs.com/trusted-publishers).
 
-Once the version is updated and committed, simply run `./build.js --publish` to build and test the package, then push the package to the NPM repository.
-If your account is configured to require a One-Time Passcode (OTP), add `--otp` to the command line.
-When the build is complete and the script is ready to push the package, it will prompt you to enter your OTP to continue.
+-   PR and merge the `CHANGELOG.md` entry for the release.
+-   Run the [Bump Version](https://github.com/IronCoreLabs/tenant-security-client-nodejs/actions/workflows/bump-version.yaml) action. By default it releases the version in `package.json` without its `-pre` suffix. We use _semver_ semantics, so if the release breaks any interfaces to consumers of the package, enter a different version when running the action.
+-   Bump Version tags the release, creates a GitHub release, and moves `main` to the next `-pre` version. The GitHub release triggers the Typescript Publish action, which builds the package and publishes it to NPM.
 
 ## CI Automated Tests
 

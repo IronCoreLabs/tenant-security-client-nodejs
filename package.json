@@ -1,6 +1,6 @@
 {
     "name": "@ironcorelabs/tenant-security-nodejs",
-    "version": "4.1.4",
+    "version": "4.1.5-pre",
     "description": "NodeJS client library for the IronCore Labs Tenant Security Proxy.",
     "homepage": "https://ironcorelabs.com/docs",
     "main": "src/index.js",
@@ -41,7 +41,6 @@
         "eslint": "^6.8.0",
         "jest": "^30.5.1",
         "jest-extended": "^7.0.0",
-        "prompt": "^1.0.0",
         "protobufjs-cli": "^2.6.1",
         "shelljs": "^0.10.0",
         "ts-jest": "^29.4.12",
