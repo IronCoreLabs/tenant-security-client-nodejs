@@ -162,15 +162,15 @@ export class StreamingDecryption {
             if (!streamClass.decipher) {
                 return callback(new Error("Data could not be read from input stream."));
             }
-            //Validate that we got 32 bytes of data from the stream. Otherwise that means we got an IV but not enough for a single block and the GCM tag
-            if (streamClass.authTagAndLastBlock.length !== AES_BLOCK_SIZE + AES_GCM_TAG_LENGTH) {
+            //Validate that we got at least the GCM tag. If the original data was shorter than an AES block, the last block is short too, or empty
+            if (streamClass.authTagAndLastBlock.length < AES_GCM_TAG_LENGTH) {
                 return callback(new Error("Length of data from provided input stream was not of the minimum length."));
             }
             //When doing streaming AES in node, we have to set the auth tag before we push on the final amount of AES data. Otherwise
             //when we try to call final() it will fail saying the tag was invalid. So we store off enough data to do one final decipher.update
             //call which happens after we've gotten the GCM auth tag.
-            const lastBlock = streamClass.authTagAndLastBlock.slice(0, AES_BLOCK_SIZE);
-            const authTag = streamClass.authTagAndLastBlock.slice(AES_BLOCK_SIZE);
+            const lastBlock = streamClass.authTagAndLastBlock.slice(0, -AES_GCM_TAG_LENGTH);
+            const authTag = streamClass.authTagAndLastBlock.slice(-AES_GCM_TAG_LENGTH);
             streamClass.decipher.setAuthTag(authTag);
             try {
                 this.push(Buffer.concat([streamClass.decipher.update(lastBlock), streamClass.decipher.final()]));
